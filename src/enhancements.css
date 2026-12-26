@@ -1,0 +1,38 @@
+
+/* Hero portrait: the image asset was present, but its class had no styles. */
+.hero { isolation:isolate; }
+.hero-portrait {
+  position:absolute;
+  z-index:1;
+  right:4%;
+  bottom:0;
+  width:min(76vw,1080px);
+  height:88%;
+  object-fit:contain;
+  object-position:center bottom;
+  display:block;
+  opacity:.82;
+  filter:grayscale(1) contrast(1.08);
+  mix-blend-mode:screen;
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
+}
+.hero-title { z-index:3; }
+.topline,.hero-bottom,.vertical { z-index:4; }
+@media(max-width:800px) {
+  .hero-portrait {
+    right:-17%;
+    width:125%;
+    height:66%;
+    opacity:.72;
+  }
+  .hero-title { width:86%; z-index:3; }
+}
+@media(max-width:430px) {
+  .hero-portrait { right:-26%; width:145%; height:61%; opacity:.68; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-portrait { animation:portrait-in 1.2s ease both; }
+  @keyframes portrait-in { from {opacity:0;transform:translateY(22px)} to {opacity:.82;transform:translateY(0)} }
+}
