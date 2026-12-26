@@ -29,7 +29,7 @@ function enhance() {
     });
   }
   const form=document.querySelector('.contact form');
-  if(form&&!form.dataset.emailConfigured){form.dataset.emailConfigured='true';form.addEventListener('submit',e=>{e.preventDefault();const inputs=form.querySelectorAll('input');const name=inputs[0]?.value||'';const email=inputs[1]?.value||'';const message=form.querySelector('textarea')?.value||'';location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Portfolio enquiry from '+name)+'&body='+encodeURIComponent(message+'\n\nFrom: '+name+' ('+email+')');});}
+  if(form&&!form.dataset.emailConfigured){form.dataset.emailConfigured='true';form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();const inputs=form.querySelectorAll('input');const name=inputs[0]?.value||'';const email=inputs[1]?.value||'';const message=form.querySelector('textarea')?.value||'';location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Portfolio enquiry from '+name)+'&body='+encodeURIComponent(message+'\n\nFrom: '+name+' ('+email+')');});}
   return true;
 }
 if(!enhance()){const observer=new MutationObserver(()=>{if(enhance())observer.disconnect();});observer.observe(document.documentElement,{childList:true,subtree:true});}
