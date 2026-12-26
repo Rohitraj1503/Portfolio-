@@ -1,38 +1,43 @@
 
-/* Hero portrait: the image asset was present, but its class had no styles. */
-.hero { isolation:isolate; }
-.hero-portrait {
-  position:absolute;
-  z-index:1;
-  right:4%;
-  bottom:0;
-  width:min(76vw,1080px);
-  height:88%;
-  object-fit:contain;
-  object-position:center bottom;
-  display:block;
-  opacity:.82;
-  filter:grayscale(1) contrast(1.08);
-  mix-blend-mode:screen;
-  pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);
-}
-.hero-title { z-index:3; }
-.topline,.hero-bottom,.vertical { z-index:4; }
-@media(max-width:800px) {
-  .hero-portrait {
-    right:-17%;
-    width:125%;
-    height:66%;
-    opacity:.72;
-  }
-  .hero-title { width:86%; z-index:3; }
-}
-@media(max-width:430px) {
-  .hero-portrait { right:-26%; width:145%; height:61%; opacity:.68; }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .hero-portrait { animation:portrait-in 1.2s ease both; }
-  @keyframes portrait-in { from {opacity:0;transform:translateY(22px)} to {opacity:.82;transform:translateY(0)} }
-}
+/* Complete portfolio additions: resume, activity, internship and light 3D motion. */
+.career-center,.coding-panel,.internship-panel,.tech-orbit{background:#090909}
+.career-heading{display:grid;grid-template-columns:1fr .8fr;gap:8vw;align-items:end;padding:58px 0 36px}
+.career-heading h2,.internship-layout h2{font:600 clamp(50px,7vw,92px)/.94 Oswald;margin:0;letter-spacing:-2px}
+.career-heading h2 em,.internship-layout h2 em{font-style:normal;color:#777}
+.career-heading p,.internship-layout>div:first-child>p:last-child{font-size:13px;line-height:1.9;color:#999;max-width:430px}
+.career-cards{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.career-cards article{border:1px solid #292929;padding:24px;min-height:205px;background:linear-gradient(145deg,#151515,#090909)}
+.career-cards small,.internship-facts small{display:block;color:#888;font:9px 'DM Mono';letter-spacing:1.4px;margin-bottom:24px}
+.career-cards h3{font:500 22px Oswald;margin:0 0 10px}
+.career-cards p{font-size:12px;line-height:1.8;color:#999}
+.career-cards strong{font:500 25px Oswald}
+.career-actions{display:flex;gap:12px;margin-top:14px}
+.career-actions a{flex:1;display:flex;justify-content:space-between;border:1px solid #555;padding:17px;font:10px 'DM Mono';letter-spacing:1px}
+.career-actions a:hover{background:#eee;color:#080808}
+.coding-metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #292929}
+.coding-metrics article{padding:25px;border-right:1px solid #292929;min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.coding-metrics article:last-child{border:0}
+.coding-metrics strong{font:500 42px Oswald}
+.coding-metrics small{font:8px 'DM Mono';color:#888;letter-spacing:1px}
+.activity-note{font-size:11px!important;color:#777!important}
+.internship-layout{display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding-top:60px}
+.open-status{font:10px 'DM Mono';letter-spacing:1.5px;color:#ddd;display:flex;align-items:center;gap:10px}
+.open-status i{width:7px;height:7px;border-radius:50%;background:#eee;box-shadow:0 0 12px #ddd}
+.internship-facts{border-top:1px solid #292929}
+.internship-facts article{padding:18px 0;border-bottom:1px solid #292929}
+.internship-facts small{margin-bottom:9px}
+.internship-facts strong{font-size:13px;line-height:1.8;font-weight:500;color:#ddd}
+.internship-facts a{border-bottom:1px solid #777}
+.orbit-stage{height:350px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;border:1px solid #222;background:radial-gradient(ellipse,#171717,#070707 70%)}
+.orbit-core{width:100px;height:100px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font:700 30px Oswald;box-shadow:0 0 50px #444;z-index:2;background:#111}
+.orbit-core span{color:#888}
+.orbit-ring{position:absolute;width:260px;height:130px;border:1px solid #555;border-radius:50%;transform:rotateX(68deg);animation:orbit-spin 16s linear infinite}
+.ring-two{width:350px;height:180px;transform:rotateX(68deg) rotateZ(60deg);animation-duration:22s;animation-direction:reverse}
+.orbit-chip{position:absolute;background:#151515;color:#eee;border:1px solid #555;padding:12px 17px;font:10px 'DM Mono';letter-spacing:1px;box-shadow:0 8px 30px #000;animation:chip-float 4s ease-in-out infinite;transform:translateZ(55px)}
+.chip-a{top:18%;left:24%}.chip-b{top:24%;right:20%;animation-delay:-1s}.chip-c{bottom:20%;left:18%;animation-delay:-2s}.chip-d{bottom:18%;right:24%;animation-delay:-3s}.chip-e{top:48%;left:8%;animation-delay:-1.5s}.chip-f{top:48%;right:8%;animation-delay:-2.5s}
+.orbit-stage:has(.orbit-chip:hover) .orbit-ring,.orbit-stage:has(.orbit-chip:hover) .orbit-chip{animation-play-state:paused}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.is-visible{opacity:1;transform:none}
+@keyframes orbit-spin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes chip-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:800px){.career-heading,.internship-layout{grid-template-columns:1fr;gap:18px}.career-cards{grid-template-columns:1fr}.career-cards article{min-height:auto}.career-actions{flex-direction:column}.coding-metrics strong{font-size:32px}.coding-metrics article{padding:13px 8px;min-height:100px}.coding-metrics small{font-size:7px}.orbit-stage{height:300px}.orbit-chip{font-size:8px;padding:9px 11px}.chip-a{left:12%}.chip-b{right:12%}.chip-e{left:2%}.chip-f{right:2%}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.orbit-ring,.orbit-chip{animation:none}}
