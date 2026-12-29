@@ -1,16 +1,17 @@
-# Rohit Raj — Portfolio
+# Rohit Raj — Immersive Portfolio
 
-A responsive, cinematic monochrome developer portfolio built with React and Vite. The visual identity follows the selected black-and-white portrait artwork.
+A six-section, responsive portfolio built with React, Vite, Three.js, React Three Fiber, GSAP and Lenis. The visual direction is dark charcoal, cinematic and interactive.
 
-## Features
-- Cinematic hero section using supplied portrait artwork
-- Responsive navigation and mobile-first layouts
-- About, skills, projects, education/journey and contact sections
-- Project category filters (AI, full-stack and database)
-- Live public GitHub statistics from GitHub's public API
-- GitHub profile and email contact links
-- Contact form opens a pre-filled email
-- SEO/Open Graph metadata, keyboard focus states and reduced-motion support
+## Sections
+- Home — original portrait-led hero
+- About — developer introduction and education
+- Skills — technology domains
+- Projects — selected work
+- Journey — milestones and goals
+- Contact — GitHub, LinkedIn and email
+
+## Portrait integrity
+The hero uses the existing `public/rohit-hero.webp` asset directly. It is not regenerated or facially altered by the site.
 
 ## Run locally
 ```bash
@@ -24,10 +25,4 @@ npm run build
 npm run preview
 ```
 
-## Remaining personal details
-- Add exact LinkedIn and LeetCode profile URLs; placeholder destinations are intentionally not published.
-- Add `public/Rohit-Raj-Resume.pdf` to enable a resume download.
-- Add verified repository/demo URLs to project cards as they become public.
-
-## Deploy on Vercel
-Framework: Vite · Build: `npm run build` · Output: `dist`.
+Vercel settings: Framework preset **Vite**, build command `npm run build`, output directory `dist`.
